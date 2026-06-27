@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home-container">
+    <header class="home-header">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="MapChatterBot" class="logo" onerror="this.style.display='none'">
+        <h1>MapChatterBot</h1>
+        <p>Generate Cartographic Maps with AI-powered insights</p>
+    </header>
+    
+    <div class="features">
+        <div class="feature-card">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Interactive Maps</h3>
+            <p>Create and customize beautiful interactive maps with Folium and Leaflet.</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Static Maps & Stats</h3>
+            <p>Get instant visualizations and statistics for your geospatial data.</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-robot"></i>
+            <h3>AI Assistant</h3>
+            <p>Ask questions in natural language and get intelligent GIS responses.</p>
+        </div>
+    </div>
+    
+    <div class="cta">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary">Go to Dashboard</a>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary">Logout</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Register</a>
+            <a href="{{ url_for('main.index') }}" class="btn btn-tertiary">Try Demo</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

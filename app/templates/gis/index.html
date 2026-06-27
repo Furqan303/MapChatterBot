@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <header class="app-header">
+        <h1>MapChatterBot</h1>
+        <div class="user-info">
+            <span>{{ current_user.name }}</span>
+            <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="chat-section">
+            <div id="chatHistory" class="chat-history"></div>
+
+            <div class="input-area">
+                <div class="upload-container">
+                    <input type="file" id="fileUpload" accept=".geojson,.json,.csv,.zip,.tif,.tiff" />
+                    <div class="upload-area" id="uploadArea" title="Upload GeoJSON, CSV, Shapefile, or GeoTIFF">
+                        <svg viewBox="0 0 24 24"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"></path></svg>
+                    </div>
+                    <div class="file-preview" id="filePreview" style="display: none;">
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2Z"></path></svg>
+                            </div>
+                            <div class="file-details">
+                                <h4 class="file-name" id="fileName">filename.geojson</h4>
+                                <div class="file-meta">
+                                    <span class="file-size" id="fileSize">2.4 MB</span>
+                                    <span class="file-status" id="fileStatus">Ready</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="progressBar"></div>
+                                    <span class="progress-percent" id="progressPercent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="cancel-btn" id="cancelUpload">×</button>
+                    </div>
+                </div>
+                <textarea id="userInput" placeholder="Ask about your data or request visualizations..." rows="1"></textarea>
+                <button id="sendBtn" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fileUpload = document.getElementById('fileUpload');
+        const uploadArea = document.getElementById('uploadArea');
+        const filePreview = document.getElementById('filePreview');
+        const fileNameDisplay = document.getElementById('fileName');
+        const fileSizeDisplay = document.getElementById('fileSize');
+        const fileStatusDisplay = document.getElementById('fileStatus');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const cancelUploadButton = document.getElementById('cancelUpload');
+
+        uploadArea.addEventListener('click', () => fileUpload.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--accent)';
+            uploadArea.style.background = 'rgba(6, 182, 212, 0.1)';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background = '';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background = '';
+            if (e.dataTransfer.files.length > 0) {
+                fileUpload.files = e.dataTransfer.files;
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        fileUpload.addEventListener('change', () => {
+            if (fileUpload.files.length > 0) {
+                handleFiles(fileUpload.files);
+            }
+        });
+
+        cancelUploadButton.addEventListener('click', () => {
+            filePreview.style.display = 'none';
+            uploadArea.style.display = 'flex';
+            fileUpload.value = '';
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                fileNameDisplay.textContent = file.name;
+                fileSizeDisplay.textContent = formatFileSize(file.size);
+                fileStatusDisplay.textContent = 'Ready to upload';
+                progressBar.style.width = '0%';
+                progressPercent.textContent = '0%';
+                uploadArea.style.display = 'none';
+                filePreview.style.display = 'block';
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    });
+</script>
+{% endblock %}

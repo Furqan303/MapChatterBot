@@ -1,4 +1,4 @@
-# MapChatterBot
+ MapChatterBot
 
 **An AI‑powered web application that lets you chat with geospatial data.**
 
@@ -10,40 +10,42 @@
 - Built with **Flask**, **Flask‑Login**, **Flask‑CORS**, **Geopandas**, **Rasterio**, **Matplotlib** and **Google Generative AI** for natural‑language processing.
 - Modern, responsive UI with drag‑and‑drop uploads and dynamic band‑selection dialogs.
 
-## Quick Start
+ Quick Start
 
 ```bash
-# Clone the repo
-git clone https://github.com/your-username/MapChatterBot.git
+ Clone the repo
+https://github.com/Furqan303/MapChatterBot/
 cd MapChatterBot/AI-Powered-mapping-webApp
 
-# Create a virtual environment (Windows example)
+ Create a virtual environment (Windows example)
 python -m venv env
 env\Scripts\activate
 
-# Install dependencies
+ Install dependencies
 pip install -r requirements.txt
 
-# Set environment variables (create a .env file)
-# SECRET_KEY, DATABASE_URL, GENAI_API_KEY, etc.
+ Set environment variables (create a .env file)
+ SECRET_KEY, DATABASE_URL, GENAI_API_KEY, etc. 
 
 echo "SECRET_KEY=your-secret-key" > .env
 
 echo "GENAI_API_KEY=your-gemini-api-key" >> .env
 
-# Run the app
+It also run through opensource model depending on your choice.
+
+ Run the app
 flask run  # or `python run.py`
 ```
 
 The app will be available at `http://127.0.0.1:5000/`. Sign up / log in, then start chatting about your data!
 
-## Upload Guide
+ Upload Guide
 
 - **Vector formats**: `.geojson`, `.json`, `.csv` (with lat/lon or WKT geometry), zipped Shapefile.
 - **Raster formats**: `.tif` / `.tiff`. Single‑band rasters are visualized automatically. Multi‑band rasters can be used for NDVI, NDWI, SAWI calculations.
 - **Maximum file size**: 16 MB (configurable via `MAX_CONTENT_LENGTH`).
 
-## Index Calculation (NDVI, NDWI, SAWI)
+ Index Calculation (NDVI, NDWI, SAWI)
 
 When you upload a multi‑band raster the app will prompt you to select the appropriate band numbers. The default mappings are:
 
@@ -55,7 +57,7 @@ When you upload a multi‑band raster the app will prompt you to select the appr
 
 You can manually edit the numbers in the modal if your dataset uses a different ordering (e.g., Sentinel‑2).
 
-## Project Structure
+ Project Structure
 
 ```
 AI-Powered-mapping-webApp/
@@ -71,13 +73,13 @@ AI-Powered-mapping-webApp/
 └─ run.py                   # Entry point for development server
 ```
 
-## Contributing
+ Contributing
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Make your changes and ensure the app still runs (`flask run`).
 4. Submit a pull request.
 
-## License
+ License
 
 This project is licensed under the MIT License.
